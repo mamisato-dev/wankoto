@@ -1,0 +1,34 @@
+services:
+  # データベース用のコンテナ
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password   # 開発用の仮パスワード
+    volumes:
+      # データベースの中身を保存しておく場所（コンテナを消しても残る）
+      - postgres_data:/var/lib/postgresql/data
+
+  # Railsアプリ用のコンテナ
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev     # 上で作った設計図を使う
+    # 前回の起動の残りファイルを消してから、Railsサーバーを起動
+    command: bash -c "rm -f tmp/pids/server.pid && bin/rails s -b 0.0.0.0"
+    volumes:
+      - .:/app                       # PCのフォルダとコンテナの中を同期
+      - bundle_data:/usr/local/bundle # インストールしたgemを保存
+    ports:
+      - "3001:3000"                  # ブラウザでは localhost:3001 で開く
+    depends_on:
+      - db                           # dbが先に起動するようにする
+    environment:
+      DATABASE_HOST: db
+      DATABASE_USER: postgres
+      DATABASE_PASSWORD: password
+
+# 上で使っている保存場所の宣言
+volumes:
+  postgres_data:
+  bundle_data:

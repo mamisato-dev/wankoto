@@ -1,0 +1,15 @@
+# Rubyが入った公式イメージを土台にする（バージョンはカリキュラムに合わせる）
+FROM ruby:3.3
+
+# PostgreSQLにつなぐための道具を入れる
+RUN apt-get update -qq && apt-get install -y postgresql-client
+
+# コンテナの中の作業場所を /app にする
+WORKDIR /app
+
+# Gemfileを先にコピーしてgemをインストール
+COPY Gemfile Gemfile.lock ./
+RUN bundle install
+
+# 残りのファイルを全部コピー
+COPY . .
