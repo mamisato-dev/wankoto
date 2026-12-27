@@ -1,0 +1,5 @@
+---
+# Rails 7.2 のサポート終了の注意（EOLRails）だけをスキップする
+# 卒業制作では Rails 7.2 を使うため。MVP リリース後に Rails 8 へ上げる予定
+:skip_checks:
+- CheckEOLRails
