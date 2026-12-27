@@ -23,5 +23,13 @@ module App
     #
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
+    # rails g で作るテストを、RSpec と FactoryBot に合わせる
+    config.generators do |g|
+      g.test_framework :rspec,
+        view_specs: false,    # 画面のテストは作らない
+        helper_specs: false,   # ヘルパーのテストは作らない
+        routing_specs: false   # ルーティングのテストは作らない
+      g.fixture_replacement :factory_bot, dir: "spec/factories" # テストデータは spec/factories に作る
+    end
   end
 end
