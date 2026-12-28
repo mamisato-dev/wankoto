@@ -18,15 +18,15 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <%# 背景をクリーム色、文字をこげ茶にして、フッターを画面の一番下に設置 %>
-    <body class="min-h-screen flex flex-col bg-cream text-ink">
-      <%= render "shared/header" %>
-      <%= render "shared/flash" %>
 
-      <%# 各画面の中身がここに入る（スマホで見やすい幅に揃える） %>
-      <main class="flex-2 w-full max-w-md mx-auto px-6 py-6">
-        <%= yield %>
+  <%# 背景をクリーム色、文字をこげ茶にして、フッターを画面の一番下に設置 %>
+  <body class="min-h-screen flex flex-col bg-cream text-ink">
+    <%= render "shared/header" %>
+    <%= render "shared/flash" %>
+
+    <%# 各画面の中身がここに入る（スマホで見やすい幅に揃える） %>
+    <main class="flex-1 w-full max-w-md mx-auto px-6 py-6">
+      <%= yield %>
     </main>
 
     <%= render "shared/footer" %>
