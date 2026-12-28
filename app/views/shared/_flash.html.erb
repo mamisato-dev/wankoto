@@ -1,0 +1,9 @@
+<%# 「登録しました」などのお知らせを表示するための部分テンプレート %>
+<% flash.each do |type,message| %>
+  <div class="max-w-md mx-auto mt-4 px-6">
+    <%# notice（成功）は白地に焦げ茶の文字、それ以外（alertなど）はunusualの色にする %>
+    <p class="rounded-xl border-line px-4 py-3 <%= type == "notice" ? "bg-white text-ink" : "bg-unusual text-ink" %>">
+      <%= message %>
+    </p>
+  </div>
+<% end %>

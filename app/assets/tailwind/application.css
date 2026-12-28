@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+/* わんことで使う色 */
+@theme {
+  --color-primary: #F7BFAF;            /* ヘッダー・メインのボタン */
+  --color-accent: #9A7565;             /* 枠線のボタン・矢印などのアクセント */
+  --color-ink: #5B4636;                /* 見出し・本文の色 */
+  --color-sub: #A08C83;                /* 補足の文字・プレースホルダー */
+  --color-line: #F1D9D0;               /* 入力欄の枠線 */
+  --color-unusual: #F6C1C1;            /* いつもと違う日・いつもと違う記録（うんちがふつう以外・ごはんを残した） */
+  --color-butter: #FCEFCB;             /* 自動出力項目・背景 */
+  --color-cream: #FAF5F2;              /* 画面の背景（Figma の色に合わせて直す） */
+  --color-weight: #739ED9;             /* 体重のアイコン */
+  --color-toilet: var(--color-accent); /* トイレのアイコン（accent と同じ色） */
+  --color-walk: #78B878;               /* 散歩のアイコン */
+  --color-food: #E0806B;               /* ごはんのアイコン（メインの色） */
+  --color-food-accent: #E9B44C;        /* ごはんのアイコン（もう1色・差し色） */
+}
