@@ -28,6 +28,16 @@ services:
       DATABASE_USER: postgres
       DATABASE_PASSWORD: password
 
+  # Tailwind のCSS を作るコンテナ（ファイルを保存するたびに CSS を作り直す）
+  css:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    command: bin/rails tailwindcss:watch[always]
+    volumes:
+      - .:/app
+      - bundle_data:/usr/local/bundle
+
 # 上で使っている保存場所の宣言
 volumes:
   postgres_data:

@@ -89,7 +89,7 @@ jobs:
           ruby-version: .ruby-version
           bundler-cache: true
 
-      # データベースを準備して、RSpec を動かす
+      # データベースとTailwindのCSSを準備して、RSpec を動かす
       - name: Run tests
         env:
           RAILS_ENV: test
@@ -97,6 +97,7 @@ jobs:
           # REDIS_URL: redis://localhost:6379/0
         run: |
           bin/rails db:prepare
+          bin/rails tailwindcss:build
           bundle exec rspec
 
       - name: Keep screenshots from failed system tests
