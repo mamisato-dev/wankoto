@@ -23,6 +23,13 @@ module App
     #
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
+
+    # 画面の言葉を日本語にする
+    config.i18n.default_locale = :ja
+    # 時間を日本時間にする（記録の時間を正しく表示するため）
+    config.time_zone = "Tokyo"
+
+
     # rails g で作るテストを、RSpec と FactoryBot に合わせる
     config.generators do |g|
       g.test_framework :rspec,

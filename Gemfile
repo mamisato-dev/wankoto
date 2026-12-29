@@ -60,3 +60,7 @@ group :test do
 end
 
 gem "tailwindcss-rails", "~> 4.7"
+
+gem "rails-i18n"
+
+gem "sorcery"

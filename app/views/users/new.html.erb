@@ -1,0 +1,31 @@
+<% content_for(:title, "新規登録｜わんこと") %>
+
+<h1 class="mb-6 text-lg font-bold">新規登録</h1>
+
+<%# @user をもとに、入力フォームを作る(送り先は create になる) %>
+<%= form_with model: @user, class: "space-y-5" do |f| %>
+  <%# エラーがあれば、ここにまとめて表示する %>
+  <%= render "shared/error_messages", object: @user %>
+
+  <div>
+    <%= f.label :nickname, class: "mb-2 block font-bold" %>
+    <%= f.text_field :nickname, placeholder: "例：たろう", class: "w-full rounded-xl border border-line bg-white px-4 py-3" %>
+  </div>
+
+  <div>
+    <%= f.label :email, class: "mb-2 block font-bold" %>
+    <%= f.email_field :email, placeholder: "example@example.com", class: "w-full rounded-xl border border-line bg-white px-4 py-3" %>
+  </div>
+
+  <div>
+    <%= f.label :password, class: "mb-2 block font-bold" %>
+    <%= f.password_field :password, placeholder: "8文字以上", class: "w-full rounded-xl border border-line bg-white px-4 py-3" %>
+  </div>
+
+  <div>
+    <%= f.label :password_confirmation, class: "mb-2 block font-bold" %>
+    <%= f.password_field :password_confirmation, placeholder: "もう一度入力", class: "w-full rounded-xl border border-line bg-white px-4 py-3" %>
+  </div>
+
+  <%= f.submit "登録する", class: "w-full rounded-full bg-primary py-4 font-bold" %>
+<% end %>
