@@ -1,0 +1,8 @@
+<%# 入力エラーをまとめて表示する部品（他の画面でも使用する）%>
+<% if object.errors.any? %>
+  <ul class="mb-4 rounded-xl bg-unusual px-4 py-3 text-sm">
+    <% object.errors.full_messages.each do |message| %>
+      <li><%= message %></li>
+    <% end %>
+  </ul>
+<% end %>

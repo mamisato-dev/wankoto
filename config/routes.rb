@@ -11,4 +11,6 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   root "static_pages#top"
+  # ユーザー登録（画面を開く new と、登録する create だけ使う）
+  resources :users, only: %i[new create]
 end
