@@ -25,6 +25,7 @@ class UserSessionsController < ApplicationController
   # ログアウトボタンを押した時に動く
   def destroy
     # ログインしている状態を消す
+    logout
     redirect_to root_path, notice: t(".success"), status: :see_other
   end
 end

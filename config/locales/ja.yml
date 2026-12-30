@@ -8,18 +8,27 @@ ja:
         email: メールアドレス
         password: パスワード
         password_confirmation: パスワード（確認）
+      dog:
+        name: なまえ
+        birthday: 誕生日
+        sex: 性別
+        breed: 犬種
+  # 選択肢の表示名
+  enums:
+    dog:
+      sex:
+        male: 男の子
+        female: 女の子
+  dogs:
+    create:
+      success: わんこを登録しました
+      failure: わんこの登録に失敗しました
   users:
+    # 登録する時のメッセージ
     create:
       success: ユーザー登録が完了しました
       failure: ユーザー登録に失敗しました
   user_sessions:
-    # ログイン画面（app/views/user_sessions/new.html.erb）で使う言葉
-    new:
-      title: ログイン
-      email: メールアドレス
-      password: パスワード
-      submit: ログイン
-      new_user_path: アカウントをお持ちでない方はこちら（新規登録）
     # ログインした時（コントローラーの create）のメッセージ
     create:
       success: ログインしました

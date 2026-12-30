@@ -16,8 +16,8 @@ class UsersController < ApplicationController
     if @user.save
       # 登録できたら、そのままログインした状態にする
       auto_login(@user)
-      # わんこ登録の画面は #14 で作るので、今はトップページに戻す
-      redirect_to root_path, notice: t(".success")
+      # わんこ登録の画面に遷移
+      redirect_to new_dog_path, notice: t(".success")
     else
       # 登録できなかったら、エラーを表示して、入力画面をもう一度出す
       flash.now[:alert] = t(".failure")

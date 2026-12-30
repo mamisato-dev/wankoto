@@ -19,4 +19,7 @@ Rails.application.routes.draw do
   get "login", to: "user_sessions#new"          # ログイン画面を開く
   post "login", to: "user_sessions#create"      # ログインする
   delete "logout", to: "user_sessions#destroy"  # ログアウトする
+
+  # わんこ登録（画面を開く new と、登録する create だけを使う）
+  resources :dogs, only: %i[new create]
 end
