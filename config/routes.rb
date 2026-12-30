@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  get "user_sessions/new"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
@@ -13,4 +14,9 @@ Rails.application.routes.draw do
   root "static_pages#top"
   # ユーザー登録（画面を開く new と、登録する create だけ使う）
   resources :users, only: %i[new create]
+
+  # ログイン・ログアウト
+  get "login", to: "user_sessions#new"          # ログイン画面を開く
+  post "login", to: "user_sessions#create"      # ログインする
+  delete "logout", to: "user_sessions#destroy"  # ログアウトする
 end
