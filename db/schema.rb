@@ -10,9 +10,28 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_29_081954) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_30_070828) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
+
+  create_table "dog_members", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "dog_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["dog_id"], name: "index_dog_members_on_dog_id"
+    t.index ["user_id", "dog_id"], name: "index_dog_members_on_user_id_and_dog_id", unique: true
+    t.index ["user_id"], name: "index_dog_members_on_user_id"
+  end
+
+  create_table "dogs", force: :cascade do |t|
+    t.string "name", null: false
+    t.date "birthday"
+    t.integer "sex"
+    t.string "breed"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
 
   create_table "users", force: :cascade do |t|
     t.string "nickname", null: false
@@ -23,4 +42,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_29_081954) do
     t.datetime "updated_at", null: false
     t.index ["email"], name: "index_users_on_email", unique: true
   end
+
+  add_foreign_key "dog_members", "dogs"
+  add_foreign_key "dog_members", "users"
 end

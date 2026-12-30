@@ -12,4 +12,8 @@ class User < ApplicationRecord
   validates :password, length: { minimum: 8 }, if: -> { new_record? || changes[:crypted_password] }
   validates :password, confirmation: true, if: -> { new_record? || changes[:crypted_password] }
   validates :password_confirmation, presence: true, if: -> { new_record? || changes[:crypted_password] }
+
+  # 家族（dog_members）を通じてわんことつながる
+  has_many :dog_members, dependent: :destroy
+  has_many :dogs, through: :dog_members
 end

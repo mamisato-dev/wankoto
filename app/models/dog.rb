@@ -1,0 +1,15 @@
+class Dog < ApplicationRecord
+  # 家族（dog_members）を通して、ユーザーとつながる
+  # dependent: :destroy：わんこを消したら、家族の繋がりも一緒に消す
+  has_many :dog_members, dependent: :destroy
+  has_many :users, through: :dog_members
+
+  # 性別：データベースには数字で保存して、プログラムでは名前で扱う
+  enum :sex, { male: 0, female: 1 }
+
+  # 名前は必須・25文字まで
+  validates :name, presence: true, length: { maximum: 25 }
+
+  # 犬種は50文字まで（空でもOK）
+  validates :breed, length: { maximum: 50 }
+end
