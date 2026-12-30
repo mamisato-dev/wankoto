@@ -1,10 +1,14 @@
 <% content_for(:title, "わんこと") %>
 
-<main>
+<div>
 
   <h1>家族みんなで、わんこの毎日を記録しよう</h1>
+  
+  <div class="mt-8 space-y-4">
+    <%# 新規登録ボタン %>
+    <%= link_to "新規登録", new_user_path, class: "block w-full rounded-full bg-primary py-4 text-center font-bold" %>
 
-  <%= link_to "新規登録", new_user_path %>
-  <%= link_to "ログイン", "#" %>
-
-  </main>
+    <%# ログインボタン %>
+    <%= link_to "ログイン", login_path, class: "block w-full rounded-full border-2 border-accent bg-white py-4 text-center font-bold text-accent" %>
+  </div>
+</dic>

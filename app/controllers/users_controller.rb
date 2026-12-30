@@ -1,4 +1,7 @@
 class UsersController < ApplicationController
+  # ユーザー登録は、ログインしていなくてもできる
+  skip_before_action :require_login, only: %i[new create]
+
   # 登録画面を表示する
   def new
     # 空っぽの User を用意して、画面のフォームに渡す

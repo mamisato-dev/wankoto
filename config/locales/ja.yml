@@ -12,3 +12,21 @@ ja:
     create:
       success: ユーザー登録が完了しました
       failure: ユーザー登録に失敗しました
+  user_sessions:
+    # ログイン画面（app/views/user_sessions/new.html.erb）で使う言葉
+    new:
+      title: ログイン
+      email: メールアドレス
+      password: パスワード
+      submit: ログイン
+      new_user_path: アカウントをお持ちでない方はこちら（新規登録）
+    # ログインした時（コントローラーの create）のメッセージ
+    create:
+      success: ログインしました
+      failure: メールアドレスまたはパスワードが違います
+    # ログアウトした時（コントローラーの destroy）のメッセージ
+    destroy:
+      success: ログアウトしました
+  defaults:
+    require_login: ログインしてください
+
