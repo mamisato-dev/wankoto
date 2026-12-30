@@ -9,17 +9,11 @@ ja:
         password: パスワード
         password_confirmation: パスワード（確認）
   users:
+    # 登録する時のメッセージ
     create:
       success: ユーザー登録が完了しました
       failure: ユーザー登録に失敗しました
   user_sessions:
-    # ログイン画面（app/views/user_sessions/new.html.erb）で使う言葉
-    new:
-      title: ログイン
-      email: メールアドレス
-      password: パスワード
-      submit: ログイン
-      new_user_path: アカウントをお持ちでない方はこちら（新規登録）
     # ログインした時（コントローラーの create）のメッセージ
     create:
       success: ログインしました
