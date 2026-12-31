@@ -42,4 +42,13 @@ ja:
       success: ログアウトしました
   defaults:
     require_login: ログインしてください
+  # 招待コード入力時のメッセージ
+  joins:
+    create:
+      success: "%{name}の家族になりました"
+      not_found: 招待コードが見つかりません
+      used: この招待コードはすでに使われています
+      expired: 招待コードの有効期限が切れています
+      already_member: "すでに%{name}の家族です"
+      failure: 家族への参加に失敗しました。もう一度お試しください
 
