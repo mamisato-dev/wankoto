@@ -16,4 +16,7 @@ class User < ApplicationRecord
   # 家族（dog_members）を通じてわんことつながる
   has_many :dog_members, dependent: :destroy
   has_many :dogs, through: :dog_members
+
+  # このユーザーが発行した招待コード
+  has_many :invitations, dependent: :destroy
 end

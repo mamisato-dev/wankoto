@@ -20,6 +20,11 @@ Rails.application.routes.draw do
   post "login", to: "user_sessions#create"      # ログインする
   delete "logout", to: "user_sessions#destroy"  # ログアウトする
 
-  # わんこ登録（画面を開く new と、登録する create だけを使う）
-  resources :dogs, only: %i[new create]
+  # わんこ登録とそのわんこへの招待コードの発行
+  resources :dogs, only: %i[new create] do
+    resources :invitations, only: %i[new create]
+  end
+
+  # 発行した招待コードを表示する
+  resources :invitations, only: %i[show]
 end

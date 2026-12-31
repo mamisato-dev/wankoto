@@ -12,4 +12,7 @@ class Dog < ApplicationRecord
 
   # 犬種は50文字まで（空でもOK）
   validates :breed, length: { maximum: 50 }
+
+  # このわんこへの招待コード（わんこを消したら、招待コードも消す）
+  has_many :invitations, dependent: :destroy
 end
