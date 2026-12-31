@@ -1,0 +1,16 @@
+<% content_for(:title, "招待コードを入力｜わんこと") %>
+
+<h1 class="mb-6 text-lg font-bold">招待コードを入力してください</h1>
+
+<p class="mb-6 text-sm text-sub">家族から届いた招待コードを入力すると、同じわんこの記録を見たり書いたりできます。</p>
+
+<%# 送り先は /join (JoinsController の create) %>
+<%= form_with url: join_path, class: "space-5" do |f| %>
+  <div>
+    <%= f.label :invite_code, "招待コード", class: "mb-2 block font-bold" %>
+    <%# エラーの時は、入力したコードを残しておく（value: @invite_code） %>
+    <%= f.text_field :invite_code, value: @invite_code, placeholder: "例：BLXANIR9", autocomplete: "off", class: "w-full rounded-xl border border-line bg-white px-4 py-3 text-center text-xl tracking-widest uppercase" %>
+  </dir>
+
+  <%= f.submit "家族に参加する", class: "w-full rounded-full bg-primary py-4 font-bold" %>
+<% end %>

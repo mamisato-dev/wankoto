@@ -24,6 +24,15 @@ class Invitation < ApplicationRecord
     !expired? && !used?
   end
 
+  # 招待コードを使って、user を対象のわんこの家族にする
+  def accept!(user)
+    # 家族に追加する　と　コードを使用済みにする　を、まとめて1つの作業として保存する
+    transaction do
+      dog.dog_members.create!(user: user)
+      update!(used_at: Time.current)
+    end
+  end
+
   private
 
   # 8文字のランダムな英数字（大文字）を作る

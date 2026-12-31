@@ -27,4 +27,7 @@ Rails.application.routes.draw do
 
   # 発行した招待コードを表示する
   resources :invitations, only: %i[show]
+
+  # 招待コードを入力して、家族に参加する
+  resource :join, only: %i[new create]
 end
