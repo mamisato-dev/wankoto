@@ -1,0 +1,11 @@
+<% content_for(:title, "家族を招待｜わんこと") %>
+
+<h1 class="mb-6 text-lg font-bold"><%= @dog.name %>の家族を招待する</h1>
+
+<p class="mb-6 text-sm text-sub">
+  招待コードを発行して、家族に伝えてください。<br>
+  コードの有効期限は24時間で、1回だけ使えます。
+</p>
+
+<%# わんこの番号付きの URL に送る（dog_invitations_path は、ネストしたルーティングが作った名前%>
+<%= button_to "招待コードを発行する", dog_invitations_path(@dog), class: "w-full rounded-full bg-primary py-4 font-bold" %>

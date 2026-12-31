@@ -1,0 +1,29 @@
+<% content_for(:title, "招待コード｜わんこと") %>
+
+<h1 class="mb-6 text-lg font-bold"><%= @invitation.dog.name %>の招待コード</h1>
+
+<%# コードを大きく、読みやすく表示する %>
+<div class="mb-6 rounded-xl bg-butter px-4 py-8 text-center">
+  <p class="mb-1 text-xs text-sub">招待コード</p>
+  <p class="text-3xl font-bold tracking-widest text-accent select-all"><%= @invitation.invite_code %></p>
+</div>
+
+<p class="mb-2 text-sm text-sub">
+  有効期限：<%= l(@invitation.expires_at, format: :short) %> まで
+</p>
+
+<p class="text-sm text-sub">
+  このコードを家族に共有してください。<br>
+  一度使用したコードは使えなくなります。<br>
+  複数人招待する時は、人数分発行してください。
+</p>
+
+<%# 家族メンバーを、家族に入った順に並べる %>
+<div class="mt-6 rounded-xl border border-line bg-white px-4 py-3">
+  <p class="mb-1 text-xs fonnt-bold text-sub">家族メンバー</p>
+  <ul class="space-y1">
+    <% @invitation.dog.dog_members.includes(:user).order(:created_at).each do |member| %>
+      <li><%= member.user.nickname %></li>
+    <% end %>
+  </ul>
+</div>

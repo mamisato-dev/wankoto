@@ -23,6 +23,10 @@ ja:
     create:
       success: わんこを登録しました
       failure: わんこの登録に失敗しました
+  invitations:
+    create:
+      success: 招待コードを発行しました
+      failure: 招待コードの発行に失敗しました
   users:
     # 登録する時のメッセージ
     create:
