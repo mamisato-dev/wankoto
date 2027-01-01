@@ -25,4 +25,7 @@ class User < ApplicationRecord
 
   # ユーザーが記録したトイレ
   has_many :toilet_records, dependent: :destroy
+
+  # ユーザーが記録した散歩
+  has_many :walk_records, dependent: :destroy
 end

@@ -1,0 +1,28 @@
+<% content_for(:title, "散歩の記録｜わんこと") %>
+
+<h1 class="mb-6 text-lg font-bold"><%= @dog.name %>の散歩</h1>
+
+<%= link_to "散歩を記録する", new_dog_walk_record_path(@dog), class: "mb-6 block w-full rounded-full bg-primary py-4 text-center font-bold" %>
+
+<% if @walk_records.empty? %>
+  <p class="text-sm text-sub">まだ散歩の記録がありません</p>
+<% else %>
+  <ul class="space-y-3">
+    <% @walk_records.each do |record| %>
+      <li class="rounded-xl bg-white px-4 py-3">
+        <p class="text-sm text-sub"><%= l(record.started_at, format: :short) %> 記録：<%= record.user.nickname %></p>
+        <p class="font-bold">
+          <%# 帰宅時間があれば散歩時間を、なければ「散歩中」と出す %>
+          <% if record.duration_minutes %>
+            散歩 <%= record.duration_minutes %>分
+          <% else %>
+            散歩中
+          <% end %>
+        </p>
+        <% if record.memo.present? %>
+          <p class="mt-1 text-sm"><%= record.memo %></p>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>
