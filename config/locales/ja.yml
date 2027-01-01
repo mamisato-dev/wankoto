@@ -4,6 +4,7 @@ ja:
       user: ユーザー
       dog: わんこ
       weight_record: 体重の記録
+      toilet_record: トイレの記録
     attributes:
       user:
         nickname: ニックネーム
@@ -18,12 +19,26 @@ ja:
       weight_record:
         recorded_at: 記録日時
         weight: 体重
-  # 性別の選択肢の表示名
+      toilet_record:
+        recorded_at: 記録日時
+        kind: トイレ
+        stool_condition: うんちの状態
+        memo: メモ
+  # 選択肢の表示名
   enums:
     dog:
       sex:
         male: 男の子
         female: 女の子
+    toilet_record:
+      kind:
+        pee: おしっこ
+        poop: うんち
+      stool_condition:
+        firm: しっかり
+        slightly_soft: ちょっと柔らかめ
+        very_soft: つかめないくらい柔らかめ
+        other: その他
   # ユーザー登録のメッセージ
   users:
     create:
@@ -63,4 +78,8 @@ ja:
     create:
       success: 体重を記録しました
       failure: 体重の記録に失敗しました
-
+  # トイレの記録のメッセージ
+  toilet_records:
+    create:
+      success: トイレを記録しました
+      failure: トイレの記録に失敗しました
