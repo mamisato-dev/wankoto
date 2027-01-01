@@ -21,4 +21,7 @@ class Dog < ApplicationRecord
 
   # わんこのトイレの記録（わんこを消したら、記録も消す）
   has_many :toilet_records, dependent: :destroy
+
+  # わんこの散歩の記録（わんこを消したら、記録も消す）
+  has_many :walk_records, dependent: :destroy
 end

@@ -1,0 +1,24 @@
+<% content_for(:title, "散歩の記録｜わんこと") %>
+
+<h1 class="mb-6 text-lg font-bold"><%= @dog.name %>の散歩の記録</h1>
+<%= form_with model: [@dog, @walk_record], class: "space-y-5" do |f| %>
+  <%= render "shared/error_messages", object: @walk_record %>
+
+  <div>
+    <%= f.label :started_at, class: "mb-2 block font-bold" %>
+    <%= f.datetime_local_field :started_at, max: Time.current.end_of_day.strftime("%Y-%m-%dT%H:%M"), class: "w-full rounded-xl border border-line bg-white px-4 py-3" %>
+  </div>
+
+  <div>
+    <%= f.label :ended_at, class: "mb-2 block font-bold" %>
+    <p class="mb-2 text-xs text-sub">帰ってきてから入力してもOKです</p>
+    <%= f.datetime_local_field :ended_at, max: Time.current.end_of_day.strftime("%Y-%m-%dT%H:%M"), class: "w-full rounded-xl border border-line bg-white px-4 py-3" %>
+  </div>
+
+  <div>
+    <%= f.label :memo, class: "mb-2 block font-bold" %>
+    <%= f.text_area :memo, rows: 3, placeholder: "例：公園まで行った", class: "w-full rounded-xl border border-line bg-white px-4 py-3" %>
+  </div>
+
+  <%= f.submit "記録する", class: "w-full rounded-full bg-primary py-4 font-bold" %>
+<% end %>
