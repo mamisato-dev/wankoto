@@ -2,6 +2,8 @@ ja:
   activerecord:
     models:
       user: ユーザー
+      dog: わんこ
+      weight_record: 体重の記録
     attributes:
       user:
         nickname: ニックネーム
@@ -13,36 +15,41 @@ ja:
         birthday: 誕生日
         sex: 性別
         breed: 犬種
-  # 選択肢の表示名
+      weight_record:
+        recorded_at: 記録日時
+        weight: 体重
+  # 性別の選択肢の表示名
   enums:
     dog:
       sex:
         male: 男の子
         female: 女の子
+  # ユーザー登録のメッセージ
+  users:
+    create:
+      success: ユーザー登録が完了しました
+      failure: ユーザー登録に失敗しました
+  # ログイン・ログアウトのメッセージ
+  user_sessions:
+    create:
+      success: ログインしました
+      failure: メールアドレスまたはパスワードが違います
+    destroy:
+      success: ログアウトしました
+  # どの画面でも使うメッセージ
+  defaults:
+    require_login: ログインしてください
+  # わんこの登録のメッセージ
   dogs:
     create:
       success: わんこを登録しました
       failure: わんこの登録に失敗しました
+  # 招待コードの発行のメッセージ
   invitations:
     create:
       success: 招待コードを発行しました
       failure: 招待コードの発行に失敗しました
-  users:
-    # 登録する時のメッセージ
-    create:
-      success: ユーザー登録が完了しました
-      failure: ユーザー登録に失敗しました
-  user_sessions:
-    # ログインした時（コントローラーの create）のメッセージ
-    create:
-      success: ログインしました
-      failure: メールアドレスまたはパスワードが違います
-    # ログアウトした時（コントローラーの destroy）のメッセージ
-    destroy:
-      success: ログアウトしました
-  defaults:
-    require_login: ログインしてください
-  # 招待コード入力時のメッセージ
+  # 招待コードで参加する時のメッセージ
   joins:
     create:
       success: "%{name}の家族になりました"
@@ -51,4 +58,9 @@ ja:
       expired: 招待コードの有効期限が切れています
       already_member: "すでに%{name}の家族です"
       failure: 家族への参加に失敗しました。もう一度お試しください
+  # 体重の記録のメッセージ
+  weight_records:
+    create:
+      success: 体重を記録しました
+      failure: 体重の記録に失敗しました
 

@@ -19,4 +19,7 @@ class User < ApplicationRecord
 
   # このユーザーが発行した招待コード
   has_many :invitations, dependent: :destroy
+
+  # ユーザーが記録した体重
+  has_many :weight_records, dependent: :destroy
 end

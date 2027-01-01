@@ -15,4 +15,7 @@ class Dog < ApplicationRecord
 
   # このわんこへの招待コード（わんこを消したら、招待コードも消す）
   has_many :invitations, dependent: :destroy
+
+  # わんこの体重の記録（わんこを消したら、記録も消す）
+  has_many :weight_records, dependent: :destroy
 end
