@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_30_151545) do
+ActiveRecord::Schema[7.2].define(version: 2027_01_01_021806) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -56,8 +56,21 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_30_151545) do
     t.index ["email"], name: "index_users_on_email", unique: true
   end
 
+  create_table "weight_records", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "dog_id", null: false
+    t.datetime "recorded_at", null: false
+    t.decimal "weight", precision: 4, scale: 1, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["dog_id"], name: "index_weight_records_on_dog_id"
+    t.index ["user_id"], name: "index_weight_records_on_user_id"
+  end
+
   add_foreign_key "dog_members", "dogs"
   add_foreign_key "dog_members", "users"
   add_foreign_key "invitations", "dogs"
   add_foreign_key "invitations", "users"
+  add_foreign_key "weight_records", "dogs"
+  add_foreign_key "weight_records", "users"
 end

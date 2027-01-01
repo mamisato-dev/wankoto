@@ -1,0 +1,23 @@
+<% content_for(:title, "体重を記録｜わんこと") %>
+<h1 class="mb-6 text-lg font-bold"><%= @dog.name %>の体重を記録</h1>
+
+<%# 送り先は、このわんこの体重を記録(WeightRecordsController の create) %>
+<%= form_with model: [@dog, @weight_record], class: "space-y-5" do |f| %>
+  <%= render "shared/error_messages", object: @weight_record %>
+
+  <div>
+    <%= f.label :recorded_at, class: "mb-2 block font-bold" %>
+    <%= f.datetime_local_field :recorded_at, class: "w-full rounded-xl border border-line bg-white px-4 py-3" %>
+  </div>
+
+  <div>
+    <%= f.label :weight, class: "mb-2 block font-bold" %>
+    <div class="flex items-center gap-2">
+      <%# step: 0.1 で、小数点1桁まで入力できるようにする %>
+      <%= f.number_field :weight, step: 0.1, min: 0, placeholder: "例：6.2", class: "w-full rounded-xl border border-line bg-white px-4 py-3" %>
+      <span class="font-bold">kg</span>
+    </div>
+  </div>
+
+  <%= f.submit "記録する", class: "w-full rounded-full bg-primary py-4 font-bold" %>
+<% end %>

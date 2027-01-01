@@ -1,5 +1,4 @@
 Rails.application.routes.draw do
-  get "user_sessions/new"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
@@ -23,6 +22,8 @@ Rails.application.routes.draw do
   # わんこ登録とそのわんこへの招待コードの発行
   resources :dogs, only: %i[new create] do
     resources :invitations, only: %i[new create]
+    # 体重の記録（一覧・入力画面・保存）
+    resources :weight_records, only: %i[index new create]
   end
 
   # 発行した招待コードを表示する
