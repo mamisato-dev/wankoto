@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2027_01_01_021806) do
+ActiveRecord::Schema[7.2].define(version: 2027_01_01_094912) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -46,6 +46,19 @@ ActiveRecord::Schema[7.2].define(version: 2027_01_01_021806) do
     t.index ["user_id"], name: "index_invitations_on_user_id"
   end
 
+  create_table "toilet_records", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "dog_id", null: false
+    t.datetime "recorded_at", null: false
+    t.integer "kind", null: false
+    t.integer "stool_condition"
+    t.text "memo"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["dog_id"], name: "index_toilet_records_on_dog_id"
+    t.index ["user_id"], name: "index_toilet_records_on_user_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "nickname", null: false
     t.string "email", null: false
@@ -71,6 +84,8 @@ ActiveRecord::Schema[7.2].define(version: 2027_01_01_021806) do
   add_foreign_key "dog_members", "users"
   add_foreign_key "invitations", "dogs"
   add_foreign_key "invitations", "users"
+  add_foreign_key "toilet_records", "dogs"
+  add_foreign_key "toilet_records", "users"
   add_foreign_key "weight_records", "dogs"
   add_foreign_key "weight_records", "users"
 end

@@ -1,0 +1,50 @@
+<% content_for(:title, "トイレを記録｜わんこと") %>
+
+<h1 class="mb-6 text-lg font-bold"><%= @dog.name %>のトイレを記録</h1>
+
+<%= form_with model: [@dog, @toilet_record], class: "group space-y-5" do |f| %>
+  <%= render "shared/error_messages", object: @toilet_record %>
+
+  <div>
+    <%= f.label :recorded_at, class: "mb-2 block font-bold" %>
+    <%= f.datetime_local_field :recorded_at, class: "w-full rounded-xl border border-line bg-white px-4 py-3" %>
+  </div>
+
+  <div>
+    <p class="mb-2 font-bold"><%= ToiletRecord.human_attribute_name(:kind) %></p>
+    <div class="flex gap-3">
+      <%# おしっこ・うんちを、ボタンで選べるように表示 %>
+      <% ToiletRecord.kinds.each_key do |kind| %>
+        <label>
+          <%= f.radio_button :kind, kind, class: "peer sr-only" %>
+          <span class="block cursor-pointer rounded-full border-2 border-primary px-5 py-2 peer-checked:bg-primary">
+            <%= t("enums.toilet_record.kind.#{kind}") %>
+          </span>
+        </label>
+      <% end %>
+    </div>
+  </div>
+
+  <%# 「うんち」が選ばれている時だけ、「うんちの状態」を表示させる%>
+  <div class="hidden group-has-[[value=poop]:checked]:block">
+    <p class="mb-2 font-bold"><%= ToiletRecord.human_attribute_name(:stool_condition) %></p>
+    <div class="flex flex-wrap gap-3">
+      <%# うんちの状態を、ボタンで選べるように表示 %>
+      <% ToiletRecord.stool_conditions.each_key do |condition| %>
+        <label>
+          <%= f.radio_button :stool_condition, condition, class: "peer sr-only" %>
+          <span class="block cursor-pointer rounded-full border-2 border-primary px-4 py-2 text-sm peer-checked:bg-primary">
+            <%= t("enums.toilet_record.stool_condition.#{condition}") %>
+          </span>
+        </label>
+      <% end %>
+    </div>
+  </div>
+
+  <div>
+    <%= f.label :memo, class: "mb-2 block font-bold" %>
+    <%= f.text_area :memo, rows: 3, placeholder: "例：少し量が多かった", class: "w-full rounded-xl border border-line bg-white px-4 py-3" %>
+  </div>
+
+  <%= f.submit "記録する", class: "w-full rounded-full bg-primary py-4 font-bold" %>
+<% end %>

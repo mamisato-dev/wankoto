@@ -17,9 +17,12 @@ class User < ApplicationRecord
   has_many :dog_members, dependent: :destroy
   has_many :dogs, through: :dog_members
 
-  # このユーザーが発行した招待コード
+  # ユーザーが発行した招待コード
   has_many :invitations, dependent: :destroy
 
   # ユーザーが記録した体重
   has_many :weight_records, dependent: :destroy
+
+  # ユーザーが記録したトイレ
+  has_many :toilet_records, dependent: :destroy
 end
