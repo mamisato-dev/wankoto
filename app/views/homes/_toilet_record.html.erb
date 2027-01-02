@@ -1,0 +1,11 @@
+<%# うんちの状態が「しっかり」以外なら、色をつける %>
+<li class="flex items-center gap-3 rounded-xl px-4 py-3 <%= record.poop? && !record.stool_firm? ? "bg-unusual" : "bg-white" %>">
+  <span class="w-12 text-sm font-bold text-sub"><%= l(record.recorded_at, format: "%H:%M") %></span>
+  <div>
+    <p class="font-bold">
+      トイレ　<%= t("enums.toilet_record.kind.#{record.kind}") %>
+      <% if record.poop? %>：<%= t("enums.toilet_record.stool_condition.#{record.stool_condition}") %><% end %>
+    </p>
+    <p class="text-xs text-sub">記録：<%= record.user.nickname %></p>
+  </div>
+</li>

@@ -1,0 +1,9 @@
+<%# ログイン後の画面の下に出すタブ %>
+<nav class="fixed inset-x-0 bottom-0 border-t border-line bg-white">
+  <div class="mx-auto grid max-w-md grid-cols-3 text-center text-sm">
+    <%= link_to "ホーム", home_path, class: "py-3 font-bold" %>
+    <%# カレンダーは＃52、マイページは ＃26 て作るので、リンク先を”＃”とする %>
+    <%= link_to "カレンダー", "#", class: "py-3 font-bold" %>
+    <%= link_to "マイページ", "#", class: "py-3 font-bold" %>
+  </div>
+</nav>

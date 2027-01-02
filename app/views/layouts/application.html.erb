@@ -20,8 +20,8 @@
   </head>
 
 
-  <%# 背景をクリーム色、文字をこげ茶にして、フッターを画面の一番下に設置 %>
-  <body class="min-h-screen flex flex-col bg-cream text-ink">
+  <%# ログインしている時は、下のタブに隠れないように、下に余白を作る %>
+  <body class="min-h-screen flex flex-col bg-cream text-ink <%= "pb-14" if logged_in? %>">
     <%= render "shared/header" %>
     <%= render "shared/flash" %>
 
@@ -30,6 +30,12 @@
       <%= yield %>
     </main>
 
-    <%= render "shared/footer" %>
+    <% if logged_in? %>
+      <%# ログインしているときは、下のタブを出す %>
+      <%= render "shared/bottom_nav" %>
+    <% else %>
+      <%# ログインしていないときは、フッターを出す（ログイン後はマイページにリンクを置く） %>
+      <%= render "shared/footer" %>
+    <% end %>
   </body>
 </html>

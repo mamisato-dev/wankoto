@@ -1,4 +1,7 @@
 class DogsController < ApplicationController
+  # MVP では1人1匹なので、わんこがいる人は、わんこ登録画面を開けないようにする
+  before_action :redirect_if_dog_exists, only: %i[new create]
+
   # わんこ登録画面を表示する
   def new
     @dog = Dog.new
@@ -21,6 +24,11 @@ class DogsController < ApplicationController
   end
 
   private
+
+  # わんこがいる人は、ホームに戻す
+  def redirect_if_dog_exists
+    redirect_to home_path if current_dog
+  end
 
   def dog_params
     params.require(:dog).permit(:name, :birthday, :sex, :breed)

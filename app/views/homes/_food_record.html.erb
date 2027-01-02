@@ -1,0 +1,11 @@
+<%# ごはんを残した時は、色をかえる %>
+<li class="flex items-center gap-3 rounded-xl px-4 py-3 <%= record.leftover? ? "bg-unusual" : "bg-white" %>">
+  <span class="w-12 text-sm font-bold text-sub"><%= l(record.recorded_at, format: "%H:%M") %></span>
+  <div>
+    <p class="font-bold">
+      ごはん　<%= number_with_precision(record.amount, precision: 1, strip_insignificant_zeros: true) %>g
+      <% if record.leftover? %>／残し <%= number_with_precision(record.leftover_amount, precision: 1, strip_insignificant_zeros: true) %>g<% end %>
+    </p>
+    <p class="text-xs text-sub"><%= record.food.name %>　記録：<%= record.user.nickname %></p>
+  </div>
+</li>
