@@ -4,16 +4,22 @@
 <% dot_colors = { "WalkRecord" => "bg-walk", "FoodRecord" => "bg-food", "ToiletRecord" => "bg-toilet", "WeightRecord" => "bg-weight" } %>
 
 <%= month_calendar do |date| %>
+  <%# その日の記録 %>
+  <% records = @records_by_date[date] || [] %>
   <%# その日の記録の種類（同じ種類は1つにまとめる） %>
-  <% kinds = (@records_by_date[date] || []).map { |record| record.class.name }.uniq %>
+  <% kinds = records.map { |record| record.class.name }.uniq %>
+  <%# 気になる記録が1つでもあるか %>
+  <% unusual = records.any? { |record| record.try(:unusual?) } %>
 
-  <p class="text-xs pt-1"><%= date.day %></p>
-  <div class="flex flex-wrap justify-center gap-0.5 mt-1">
-    <% dot_colors.each do |kind, color| %>
-      <% if kinds.include?(kind) %>
-        <span class="size-2 rounded-full <%= color %>"></span>
+  <div class="min-h-12 m-0.5 rounded-lg <%= "bg-unusual" if unusual %>">
+    <p class="text-xs pt-1"><%= date.day %></p>
+    <div class="flex flex-wrap justify-center gap-0.5 mt-1">
+      <% dot_colors.each do |kind, color| %>
+        <% if kinds.include?(kind) %>
+          <span class="size-2 rounded-full <%= color %>"></span>
+        <% end %>
       <% end %>
-    <% end %>
+    </div>
   </div>
 <% end %>
 
@@ -23,4 +29,5 @@
   <span class="flex items-center gap-1"><span class="size-2 rounded-full bg-food"></span>ごはん</span>
   <span class="flex items-center gap-1"><span class="size-2 rounded-full bg-toilet"></span>トイレ</span>
   <span class="flex items-center gap-1"><span class="size-2 rounded-full bg-weight"></span>体重</span>
+  <span class="flex items-center gap-1"><span class="size-3 rounded bg-unusual"></span>気になる記録がある日</span>
 </div>

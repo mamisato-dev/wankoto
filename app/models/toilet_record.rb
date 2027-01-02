@@ -16,6 +16,11 @@ class ToiletRecord < ApplicationRecord
   validates :stool_condition, presence: true, if: :poop?
   validates :memo, length: { maximum: 200 }
 
+  # うんちの状態が「しっかり」以外なら、気になる記録（カレンダーやホームの色つけに使う）
+  def unusual?
+    poop? && !stool_firm?
+  end
+
   private
 
   def clear_stool_condition
