@@ -64,3 +64,5 @@ gem "tailwindcss-rails", "~> 4.7"
 gem "rails-i18n"
 
 gem "sorcery"
+
+gem "simple_calendar"

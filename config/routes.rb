@@ -40,4 +40,7 @@ Rails.application.routes.draw do
 
   # ホーム（今日の記録をまとめてみる画面）
   resource :home, only: %i[show]
+
+  # カレンダー（今のわんこの1か月の記録）
+  resource :calendar, only: %i[show]
 end
