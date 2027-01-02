@@ -31,6 +31,11 @@ class FoodRecord < ApplicationRecord
     leftover_amount.to_f.positive?
   end
 
+  # 気になる記録か（カレンダーやホームの色つけに使う）
+  def unusual?
+    leftover?
+  end
+
   private
 
   # 残した量が空なら、0にする
