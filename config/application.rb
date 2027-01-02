@@ -28,6 +28,8 @@ module App
     config.i18n.default_locale = :ja
     # 時間を日本時間にする（記録の時間を正しく表示するため）
     config.time_zone = "Tokyo"
+    # 週の始まりを日曜日にする（カレンダーの並びに使用）
+    config.beginning_of_week = :sunday
 
 
     # rails g で作るテストを、RSpec と FactoryBot に合わせる
