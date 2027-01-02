@@ -6,6 +6,8 @@ ja:
       weight_record: 体重の記録
       toilet_record: トイレの記録
       walk_record: 散歩の記録
+      food: フード
+      food_record: ごはんの記録
     attributes:
       user:
         nickname: ニックネーム
@@ -28,6 +30,14 @@ ja:
       walk_record:
         started_at: 出発時間
         ended_at: 帰宅時間
+        memo: メモ
+      food:
+        name: フード名
+      food_record:
+        recorded_at: 記録日時
+        food_name: フード名
+        amount: ごはんの量
+        leftover_amount: 残した量
         memo: メモ
   # 選択肢の表示名
   enums:
@@ -93,3 +103,8 @@ ja:
     create:
       success: 散歩を記録しました
       failure: 散歩の記録に失敗しました
+  # ご飯の記録のメッセージ
+  food_records:
+    create:
+      success: ごはんを記録しました
+      failure: ごはんの記録に失敗しました

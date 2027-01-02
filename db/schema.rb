@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2027_01_01_121302) do
+ActiveRecord::Schema[7.2].define(version: 2027_01_02_052527) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -31,6 +31,30 @@ ActiveRecord::Schema[7.2].define(version: 2027_01_01_121302) do
     t.string "breed"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "food_records", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "dog_id", null: false
+    t.bigint "food_id", null: false
+    t.datetime "recorded_at", null: false
+    t.decimal "amount", precision: 6, scale: 1, null: false
+    t.decimal "leftover_amount", precision: 6, scale: 1, default: "0.0", null: false
+    t.text "memo"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["dog_id"], name: "index_food_records_on_dog_id"
+    t.index ["food_id"], name: "index_food_records_on_food_id"
+    t.index ["user_id"], name: "index_food_records_on_user_id"
+  end
+
+  create_table "foods", force: :cascade do |t|
+    t.bigint "dog_id", null: false
+    t.string "name", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["dog_id", "name"], name: "index_foods_on_dog_id_and_name", unique: true
+    t.index ["dog_id"], name: "index_foods_on_dog_id"
   end
 
   create_table "invitations", force: :cascade do |t|
@@ -94,6 +118,10 @@ ActiveRecord::Schema[7.2].define(version: 2027_01_01_121302) do
 
   add_foreign_key "dog_members", "dogs"
   add_foreign_key "dog_members", "users"
+  add_foreign_key "food_records", "dogs"
+  add_foreign_key "food_records", "foods"
+  add_foreign_key "food_records", "users"
+  add_foreign_key "foods", "dogs"
   add_foreign_key "invitations", "dogs"
   add_foreign_key "invitations", "users"
   add_foreign_key "toilet_records", "dogs"
