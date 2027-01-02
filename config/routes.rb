@@ -28,6 +28,8 @@ Rails.application.routes.draw do
     resources :toilet_records, only: %i[index new create]
     # 散歩の記録（一覧・入力画面・保存）
     resources :walk_records, only: %i[index new create]
+    # ご飯の記録（一覧・入力画面・保存）
+    resources :food_records, only: %i[index new create]
   end
 
   # 発行した招待コードを表示する

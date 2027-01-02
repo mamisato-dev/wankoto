@@ -1,0 +1,50 @@
+<% content_for(:title, "ごはんを記録｜わんこと") %>
+
+<h1 class="mb-6 text-lg font-bold"><%= @dog.name %>のごはんを記録</h1>
+
+<%= form_with model: [@dog, @food_record], class: "space-y-5" do |f| %>
+  <%= render "shared/error_messages", object: @food_record %>
+
+  <div>
+    <%= f.label :recorded_at, class: "mb-2 block font-bold" %>
+    <%= f.datetime_local_field :recorded_at, max: Time.current.end_of_day.strftime("%Y-%m-%dT%H:%M"), class: "w-full rounded-xl border border-line bg-white px-4 py-3" %>
+  </div>
+
+  <div>
+    <%= f.label :food_name, class: "mb-2 block font-bold" %>
+    <%# list: で、下の datalist の候補を出せるようにする %>
+    <%= f.text_field :food_name, list: "food-names", autocomplete: "off", placeholder: "例：ロイヤルカナン", class: "w-full rounded-xl border border-line bg-white px-4 py-3" %>
+    <%# 一度入れたフード名を、入力欄の候補として出す %>
+    <datalist id="food-names">
+      <% @foods.each do |food| %>
+        <option value="<%= food.name %>"></option>
+      <% end %>
+    </datalist>
+  </div>
+
+  <div class="flex gap-3">
+    <div class="flex-1">
+      <%= f.label :amount, class: "mb-2 block font-bold" %>
+      <div class="flex items-center gap-2">
+        <%= f.number_field :amount, min: 0.1, step: 0.1, placeholder: "例：50.5", class: "w-full rounded-xl border border-line bg-white px-4 py-3" %>
+        <span class="font-bold">g</span>
+      </div>
+    </div>
+    <div class="flex-1">
+      <%= f.label :leftover_amount, class: "mb-2 block font-bold" %>
+      <div class="flex items-center gap-2">
+        <%= f.number_field :leftover_amount, min: 0, step: 0.1, value: number_with_precision(f.object.leftover_amount, precision: 1, strip_insignificant_zeros: true), class: "w-full rounded-xl border border-line bg-white px-4 py-3" %>
+        <span class="font-bold">g</span>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <%= f.label :memo, class: "mb-2 block font-bold" %>
+    <%= f.text_area :memo, rows: 3, placeholder: "例：お湯でふやかしたら食い付きが良くなった", class: "w-full rounded-xl border border-line bg-white px-4 py-3" %>
+  </div>
+
+  <%= f.submit "記録する", class: "w-full rounded-full bg-primary py-4 font-bold" %>
+<% end %>
+
+

@@ -13,7 +13,7 @@ class Dog < ApplicationRecord
   # 犬種は50文字まで（空でもOK）
   validates :breed, length: { maximum: 50 }
 
-  # このわんこへの招待コード（わんこを消したら、招待コードも消す）
+  # わんこへの招待コード（わんこを消したら、招待コードも消す）
   has_many :invitations, dependent: :destroy
 
   # わんこの体重の記録（わんこを消したら、記録も消す）
@@ -24,4 +24,10 @@ class Dog < ApplicationRecord
 
   # わんこの散歩の記録（わんこを消したら、記録も消す）
   has_many :walk_records, dependent: :destroy
+
+  # わんこのフード（わんこを消したら、フードも消す）
+  has_many :foods, dependent: :destroy
+
+  # わんこのご飯の記録（わんこを消したら、記録も消す）
+  has_many :food_records, dependent: :destroy
 end

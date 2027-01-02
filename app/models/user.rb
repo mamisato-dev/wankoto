@@ -28,4 +28,7 @@ class User < ApplicationRecord
 
   # ユーザーが記録した散歩
   has_many :walk_records, dependent: :destroy
+
+  # ユーザーが記録したごはん
+  has_many :food_records, dependent: :destroy
 end
