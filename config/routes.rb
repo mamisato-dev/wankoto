@@ -37,4 +37,7 @@ Rails.application.routes.draw do
 
   # 招待コードを入力して、家族に参加する
   resource :join, only: %i[new create]
+
+  # ホーム（今日の記録をまとめてみる画面）
+  resource :home, only: %i[show]
 end

@@ -1,0 +1,64 @@
+<% content_for(:title, "ホーム｜わんこと") %>
+
+<h1 class="mb-4 text-lg font-bold"><%= @dog.name %>の今日の記録　<%= l(Date.current, format: "%-m月%-d日（%a）") %></h1>
+
+<%# 今日のまとめ（回数）を押すと、その記録の一覧に行ける %>
+<div class="mb-6 rounded-xl bg-white px-4 py-3">
+  <p class="mb-2 text-xs font-bold text-sub">今日のまとめ</p>
+  <div class="grid grid-cols-4 gap-2 text-center text-sm">
+    <%= link_to dog_walk_records_path(@dog) do %>
+      <p class="font-bold text-walk">散歩</p>
+      <%# 散歩時間の合計も出す（散歩中の記録は数えない） %>
+      <p><%= @walk_records.any? ? "#{@walk_records.size}回" : "—" %><% if @walk_records.any?(&:duration_minutes) %>（<%= @walk_records.sum { |r| r.duration_minutes.to_i } %>分）<% end %></p>
+    <% end %>
+    <%= link_to dog_food_records_path(@dog) do %>
+      <p class="font-bold text-food">ごはん</p>
+      <%# 記録がなければ「—」を出す %>
+      <p><%= @food_records.any? ? "#{@food_records.size}回" : "—" %></p>
+    <% end %>
+    <%= link_to dog_toilet_records_path(@dog) do %>
+      <p class="font-bold text-toilet">トイレ</p>
+      <p><%= @toilet_records.any? ? "#{@toilet_records.size}回" : "—" %></p>
+    <% end %>
+    <%= link_to dog_weight_records_path(@dog) do %>
+      <p class="font-bold text-weight">体重</p>
+      <%# 記録がなければ「—」を出す %>
+      <p><%= @weight_records.any? ? "#{@weight_records.size}回" : "—" %></p>
+    <% end %>
+  </div>
+</div>
+
+<%# 4種類の記録ボタン %>
+<div class="mb-6 grid grid-cols-2 gap-3">
+  <%= link_to new_dog_food_record_path(@dog), class: "rounded-2xl border-2 border-primary bg-white py-4 text-center" do %>
+    <p class="text-lg font-bold">ごはん</p>
+    <p class="text-xs text-accent">＋ 記録する</p>
+  <% end %>
+  <%= link_to new_dog_toilet_record_path(@dog), class: "rounded-2xl border-2 border-primary bg-white py-4 text-center" do %>
+    <p class="text-lg font-bold">トイレ</p>
+    <p class="text-xs text-accent">＋ 記録する</p>
+  <% end %>
+  <%= link_to new_dog_weight_record_path(@dog), class: "rounded-2xl border-2 border-primary bg-white py-4 text-center" do %>
+    <p class="text-lg font-bold">体重</p>
+    <p class="text-xs text-accent">＋ 記録する</p>
+  <% end %>
+  <%= link_to new_dog_walk_record_path(@dog), class: "rounded-2xl border-2 border-primary bg-white py-4 text-center" do %>
+    <p class="text-lg font-bold">散歩</p>
+    <p class="text-xs text-accent">＋ 記録する</p>
+  <% end %>
+</div>
+
+<%# 今日の記録 %>
+<h2 class="mb-3 font-bold">今日の記録　<%= @records.size %>件</h2>
+<% if @records.empty? %>
+  <p class="text-sm text-sub">まだ今日の記録がありません</p>
+<% else %>
+  <ul class="space-y-3">
+    <% @records.each do |record| %>
+      <%# 記録の種類に合わせて、部品（_weight_record など）を使い分ける %>
+      <%= render "homes/#{record.class.name.underscore}", record: record %>
+    <% end %>
+  </ul>
+<% end %>
+
+<p class="mt-3 text-xs text-sub">※ 気になる記録は色つきで表示</p>
